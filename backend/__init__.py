@@ -1,1 +1,0 @@
-"""DawaKavach backend package."""

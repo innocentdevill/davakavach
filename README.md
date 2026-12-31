@@ -1,6 +1,6 @@
-# DawaKavach (`दवा कवच`)
+# DawaKavach (`दवा कवच`) — 100% JavaScript + Vercel PWA
 
-**Zero-GPU, privacy-preserving, retroactive medicine batch-recall shield for Indian households and retail chemists.**
+**Zero-GPU, zero-Python, privacy-preserving retroactive medicine batch-recall shield for Indian households and retail chemists.**
 
 Monitors medicine strips against monthly Not of Standard Quality (**NSQ — Section 16**), **Misbranded (Section 17)**, and **Spurious (Section 17B)** alerts issued by CDSCO and State Drug Testing Laboratories under the Drugs and Cosmetics Act, 1940.
 
@@ -8,68 +8,62 @@ Monitors medicine strips against monthly Not of Standard Quality (**NSQ — Sect
 
 ---
 
-## Features
+## Architecture Highlights (Vercel + Pure JS)
 
-- **Zero-PII Local-First Medicine Box:** Stored in browser `localStorage`; only an anonymous `watch_id` UUID, normalized batch numbers, and optional anonymous VAPID Web Push keys sync with the server.
-- **Glare-Resilient Blister Foil OCR (`backend/vision.py`):** OpenCV flat-field illumination division + CLAHE + bilateral denoising + `pytesseract` (with clean manual fallback if `tesseract-ocr` is not installed locally).
-- **Weighted Damerau-Levenshtein Fuzzy Matcher (`backend/matcher.py`):** Catches embossed foil OCR confusion pairs (`O ↔ 0` cost `0.15`, `B ↔ 8` cost `0.20`, `I ↔ 1`, `S ↔ 5`, etc.) and returns character-level diffs.
-- **G.S.R. 823(E) & G.S.R. 554(E) Carton QR & Cut-Strip Audit (`backend/carton_audit.py`):** Decodes QR images via OpenCV `QRCodeDetector`, validates all 9 mandatory fields, and flags GREEN / AMBER / RED carton-vs-strip mismatches.
-- **Chemist Mode — Rule 65 Bulk Invoice Audit (`backend/invoice_audit.py`, `backend/pdf_gen.py`):** Screens CSV, pasted text, or invoice photos; computes INR exposure (`qty * mrp`); exports Rule 65 Quarantine & Return Slips (PDF + printable bilingual HTML) and State Drugs Controller Escalation Drafts (PDF).
-- **Retroactive Late-State Simulation (`backend/sync_worker.py`):** Simulates a delayed Month+1 State Lab upload (`BT-26K409`, `DEMO-A14`) that flips previously `"NOT_REPORTED"` strips into active recalls and triggers anonymous VAPID push logs.
-
----
-
-## Local Setup
-
-1. **Create a Python 3.11+ environment and install dependencies:**
-   ```bash
-   python -m venv .venv
-   # Windows PowerShell:
-   .venv\Scripts\Activate.ps1
-   # Linux/macOS:
-   # source .venv/bin/activate
-
-   pip install -r requirements.txt
-   ```
-
-2. **Optional — Install Tesseract OCR for automatic foil/invoice image text extraction:**
-   - **Windows:** Install from UB-Mannheim Tesseract installer and ensure `tesseract.exe` is on `PATH` (or `C:\Program Files\Tesseract-OCR\tesseract.exe`).
-   - **Ubuntu / Debian:** `sudo apt-get install tesseract-ocr tesseract-ocr-eng fonts-noto-core`
-   - **macOS:** `brew install tesseract`
-   *(If Tesseract is omitted, glare-suppressed image previews and manual/QR/CSV workflows still work cleanly.)*
-
-3. **Generate demo assets & seed SQLite + FTS5 database:**
-   ```bash
-   python -m data.generate_demo_assets
-   python -m data.seed_db
-   ```
-
-4. **Run the server:**
-   ```bash
-   uvicorn backend.main:app --host 0.0.0.0 --port 8000
-   ```
-   Open `http://127.0.0.1:8000/` in your browser.
-
-5. **Run automated tests:**
-   ```bash
-   pytest tests/test_smoke.py -v
-   ```
+1. **Dual-Mode Storage (`public/lib/storage.js` + `api/_lib/store.js`):**
+   - **Zero-DB Default Mode:** Works out of the box on Vercel with zero setup. Bundles `data/seed_cdsco_alerts.json`, `data/late_state_batch.json`, and `data/state_delay_stats.json`, while persisting the Medicine Box, language toggle, and Month+1 simulation state locally in `localStorage`.
+   - **Persistent Cloud Mode (Optional):** Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in Vercel Environment Variables to persist `nsq_alerts`, `snapshots`, `diff_log`, `watch_subs`, `push_events`, and `state_delay_stats` in Turso (`@libsql/client`).
+2. **HTML-First Bilingual Print Engine + English PDF Export (`public/lib/memo_gen.js`):**
+   - Primary Rule 65 Quarantine Return Slip and Regulatory Escalation Draft render in HTML with `Noto Sans Devanagari` and `@media print` so Hindi conjuncts shape cleanly in browser Print-to-PDF.
+   - Secondary English/ASCII `.pdf` binary export powered by `pdf-lib`.
+3. **100% On-Device `<canvas>` Vision & Lazy WASM OCR (`public/lib/vision.js`):**
+   - Strip and QR images are processed locally inside browser `<canvas>` (downscaled to `<= 1400px`, flat-field illumination division + contrast stretch + sharpen) and **never leave the device**.
+   - `jsQR` decodes carton QR codes locally; `tesseract.js` v5 is lazy-loaded on demand and cached in `sw.js`.
+4. **Automated CDSCO Sync (`.github/workflows/sync-cdsco.yml`):**
+   - Runs `scripts/sync_cdsco.mjs` via GitHub Actions cron to update `data/seed_cdsco_alerts.json` safely with offline fallback and trigger clean Vercel redeploys.
 
 ---
 
-## Render Free-Tier Docker Deployment
+## Local Development & Verification
 
-1. Push this repository to GitHub and create a new **Web Service** on Render pointing to `render.yaml` (Docker runtime, `free` plan, health check `/api/health`).
-2. **Ephemeral Disk Note:** Render's free tier wipes local files on redeploy/restart.
-   - `runtime/alerts.db` automatically recreates and reseeds cleanly on startup.
-   - Set `DAWAKAVACH_VAPID_PUBLIC_KEY` and `DAWAKAVACH_VAPID_PRIVATE_KEY` in Render environment variables so browser push subscriptions remain valid across restarts.
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Generate demo assets & PWA icons:**
+   ```bash
+   node scripts/generate_demo_assets.mjs
+   ```
+
+3. **Run automated test suite:**
+   ```bash
+   node --test tests/smoke.test.mjs
+   ```
+
+4. **Serve locally with Vercel CLI:**
+   ```bash
+   npx vercel dev
+   ```
+   Open `http://localhost:3000/`.
 
 ---
 
-## 2-Minute Demo Script
+## Step-by-Step Vercel Deployment
 
-1. **Scan Tab:** Click `56002222` (exact Aspirin seed reference) and `DEM0-P4O1` (shows `O↔0` weighted fuzzy match against `DEMO-P401` with character diff). Click **Run Sample Foil Image** to see OpenCV flat-field glare suppression.
-2. **Carton QR Audit:** Click **Load Mismatch Sample (RED)** and observe the G.S.R. 823(E) 9-field checklist + RED Section 17/17B mismatch alert.
-3. **Medicine Box Tab:** Click **Add BT-26K409** and **Add DEMO-A14** (both show `NOT_REPORTED`), then click **Simulate Late State Alert (Month+1)** to watch both flip retroactively to recalled status. Click **Reset Simulation** to restore baseline v1.
-4. **Invoice Audit Tab:** Click **Load & Audit Sample CSV** to inspect INR exposure and download the Rule 65 Quarantine Slip PDF or printable bilingual HTML memo.
-5. **Alert Explorer & Radar Tabs:** Search with FTS5, explore the 8-term bilingual glossary, and review state delay metrics & snapshot/push logs.
+1. **Push this repository to GitHub:**
+   ```bash
+   git add .
+   git commit -m "DawaKavach JS + Vercel PWA"
+   git push -u origin main
+   ```
+2. **Import in Vercel:**
+   - Go to [vercel.com/new](https://vercel.com/new) and import your GitHub repository.
+   - Vercel automatically detects `vercel.json` (`outputDirectory: "public"`, Node.js Serverless Functions in `api/*.js`). No custom build command is required.
+3. **Configure Optional Environment Variables in Vercel Project Settings:**
+   - `CDSCO_PUBLIC_NSQ_URL` (default: `https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug`)
+   - `VAPID_SUBJECT` (default: `mailto:alerts@dawakavach.local`)
+   - `VAPID_PUBLIC_KEY` & `VAPID_PRIVATE_KEY` *(optional; set for persistent Web Push on HTTPS)*
+   - `TURSO_DATABASE_URL` & `TURSO_AUTH_TOKEN` *(optional; leave unset for Zero-DB default mode)*
+4. **Deploy:** Click **Deploy**.
+5. **Automatic Weekly CDSCO Sync:** GitHub Actions workflow `.github/workflows/sync-cdsco.yml` runs every Monday (`02:30 UTC`) or on manual `workflow_dispatch`, safely updating `data/seed_cdsco_alerts.json` and triggering a fresh Vercel build.

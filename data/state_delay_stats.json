@@ -1,0 +1,74 @@
+[
+  {
+    "state_ut": "Bihar",
+    "avg_delay_days": 79.0,
+    "median_delay_days": 72.0,
+    "alert_count": 1,
+    "last_reported_month": "2026-09",
+    "risk_tier": "HIGH",
+    "metric_tag": "Illustrative Demo Metric"
+  },
+  {
+    "state_ut": "Uttar Pradesh",
+    "avg_delay_days": 68.0,
+    "median_delay_days": 61.0,
+    "alert_count": 3,
+    "last_reported_month": "2026-10",
+    "risk_tier": "HIGH",
+    "metric_tag": "Illustrative Demo Metric"
+  },
+  {
+    "state_ut": "Delhi",
+    "avg_delay_days": 46.0,
+    "median_delay_days": 42.0,
+    "alert_count": 3,
+    "last_reported_month": "2026-10",
+    "risk_tier": "MODERATE",
+    "metric_tag": "Illustrative Demo Metric"
+  },
+  {
+    "state_ut": "Himachal Pradesh",
+    "avg_delay_days": 44.0,
+    "median_delay_days": 40.0,
+    "alert_count": 3,
+    "last_reported_month": "2026-10",
+    "risk_tier": "MODERATE",
+    "metric_tag": "Illustrative Demo Metric"
+  },
+  {
+    "state_ut": "Tamil Nadu",
+    "avg_delay_days": 39.0,
+    "median_delay_days": 35.0,
+    "alert_count": 2,
+    "last_reported_month": "2026-10",
+    "risk_tier": "MODERATE",
+    "metric_tag": "Illustrative Demo Metric"
+  },
+  {
+    "state_ut": "Gujarat",
+    "avg_delay_days": 36.0,
+    "median_delay_days": 31.0,
+    "alert_count": 2,
+    "last_reported_month": "2026-10",
+    "risk_tier": "LOW",
+    "metric_tag": "Illustrative Demo Metric"
+  },
+  {
+    "state_ut": "Maharashtra",
+    "avg_delay_days": 34.0,
+    "median_delay_days": 30.0,
+    "alert_count": 2,
+    "last_reported_month": "2026-10",
+    "risk_tier": "LOW",
+    "metric_tag": "Illustrative Demo Metric"
+  },
+  {
+    "state_ut": "Central Lab (Average)",
+    "avg_delay_days": 28.0,
+    "median_delay_days": 24.0,
+    "alert_count": 10,
+    "last_reported_month": "2026-10",
+    "risk_tier": "LOW",
+    "metric_tag": "Illustrative Demo Metric"
+  }
+]

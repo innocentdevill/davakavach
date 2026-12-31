@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F5B56" />
+  <title>DawaKavach | दवा कवच — Medicine Batch-Recall Shield</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/icons/favicon.svg" alt="DawaKavach Shield" class="brand-logo" />
+        <div>
+          <div class="brand-title">DawaKavach <span class="brand-hi">| दवा कवच</span></div>
+          <div class="brand-sub" data-bi="100% Browser-Private Recall Shield (CDSCO & State Labs)" data-en="100% Browser-Private Recall Shield (CDSCO & State Labs)" data-hi="पूर्णतः गोपनीय दवा बैच रिकॉल कवच (CDSCO व राज्य लैब)">100% Browser-Private Recall Shield (CDSCO &amp; State Labs)</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span id="network-badge" class="status-pill online">Online</span>
+        <span id="snapshot-pill" class="status-pill snapshot">Snapshot v1</span>
+        <div class="lang-toggle" role="group" aria-label="Language Mode">
+          <button type="button" class="lang-btn active" data-lang="BI">BI</button>
+          <button type="button" class="lang-btn" data-lang="EN">EN</button>
+          <button type="button" class="lang-btn" data-lang="HI">HI</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer-bar" id="statutory-disclaimer">
+      <span aria-hidden="true">&#9878;</span>
+      <span id="disclaimer-text">
+        <strong>Statutory Disclaimer:</strong> Absence of a batch from CDSCO/State Drug Lab alert lists is <strong>NOT</strong> proof of safety or quality. ·
+        <strong>वैधानिक अस्वीकरण:</strong> अलर्ट सूची में बैच का न होना सुरक्षा या गुणवत्ता का प्रमाण नहीं है।
+      </span>
+    </div>
+
+    <nav class="main-nav" aria-label="Primary Tabs">
+      <button type="button" class="nav-btn active" data-tab="scan">
+        <span data-bi="Scan / जाँच" data-en="Scan" data-hi="जाँच (Scan)">Scan / जाँच</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="medicine-box">
+        <span data-bi="Medicine Box / दवा पेटी" data-en="Medicine Box" data-hi="दवा पेटी">Medicine Box / दवा पेटी</span>
+        <span id="box-count-pill" class="count-pill">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="invoice-audit">
+        <span data-bi="Invoice Audit / बिल ऑडिट" data-en="Invoice Audit" data-hi="बिल ऑडिट">Invoice Audit / बिल ऑडिट</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="alerts">
+        <span data-bi="Alert Explorer / अलर्ट सूची" data-en="Alert Explorer" data-hi="अलर्ट सूची">Alert Explorer / अलर्ट सूची</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="radar">
+        <span data-bi="Radar / रडार" data-en="Radar" data-hi="रडार">Radar / रडार</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: SCAN -->
+    <section id="tab-scan" class="tab-panel active">
+      <div class="grid-two">
+        <article class="card">
+          <div class="card-head">
+            <h2 data-bi="Batch Lookup &amp; OCR Typo Shield | बैच जाँच" data-en="Batch Lookup &amp; OCR Typo Shield" data-hi="बैच जाँच एवं फ़ॉइल त्रुटि मिलान">Batch Lookup &amp; OCR Typo Shield | बैच जाँच</h2>
+            <span class="badge-chip teal">Drugs &amp; Cosmetics Act, 1940</span>
+          </div>
+          <p class="muted" data-bi="Enter a strip batch number. Weighted Damerau-Levenshtein matching catches O↔0 and B↔8 foil embossing errors." data-en="Enter a strip batch number. Weighted Damerau-Levenshtein matching catches O↔0 and B↔8 foil embossing errors." data-hi="दवा स्ट्रिप का बैच नंबर डालें। O↔0 और B↔8 जैसी फ़ॉइल त्रुटियाँ भी पकड़ी जाती हैं।">
+            Enter a strip batch number. Weighted Damerau-Levenshtein matching catches O&harr;0 and B&harr;8 foil embossing errors.
+          </p>
+          <form id="lookup-form" class="inline-form">
+            <input id="lookup-input" type="text" placeholder="e.g. 56002222 or B.No: DEM0-P4O1" required />
+            <button type="submit" class="btn primary" data-bi="Check Batch" data-en="Check Batch" data-hi="बैच जांचें">Check Batch</button>
+          </form>
+
+          <div class="chip-row">
+            <span class="chip-label" data-bi="Demo Chips:" data-en="Demo Chips:" data-hi="डेमो परीक्षण:">Demo Chips:</span>
+            <button type="button" class="demo-chip" data-batch="56002222">56002222 (Aspirin Ref)</button>
+            <button type="button" class="demo-chip" data-batch="DEMO-P401">DEMO-P401 (Exact)</button>
+            <button type="button" class="demo-chip accent" data-batch="DEM0-P4O1">DEM0-P4O1 (O&harr;0 Fuzzy)</button>
+            <button type="button" class="demo-chip" data-batch="BT-26K409">BT-26K409 (Pre-Alert)</button>
+          </div>
+
+          <div id="lookup-results" class="results-stack"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 data-bi="On-Device Foil OCR (&lt;canvas&gt;) | स्ट्रिप फोटो स्कैन" data-en="On-Device Foil OCR (&lt;canvas&gt;)" data-hi="डिवाइस पर फ़ॉइल फोटो स्कैन">On-Device Foil OCR (&lt;canvas&gt;) | स्ट्रिप फोटो स्कैन</h2>
+            <span class="badge-chip">Zero Server Upload · WASM OCR</span>
+          </div>
+          <p class="muted" data-bi="Strip photos never leave your device. Browser <canvas> suppresses glare before lazy-loading tesseract.js OCR." data-en="Strip photos never leave your device. Browser <canvas> suppresses glare before lazy-loading tesseract.js OCR." data-hi="फोटो सर्वर पर नहीं भेजी जाती। ब्राउज़र में ही चमक हटाकर बैच पढ़ा जाता है।">
+            Strip photos never leave your device. Browser <code>&lt;canvas&gt;</code> suppresses glare before lazy-loading <code>tesseract.js</code> OCR.
+          </p>
+          <div class="upload-actions">
+            <label class="btn secondary file-btn">
+              <span data-bi="Upload / Camera Foil Photo" data-en="Upload / Camera Foil Photo" data-hi="फ़ॉइल फोटो चुनें">Upload / Camera Foil Photo</span>
+              <input id="foil-file-input" type="file" accept="image/*" capture="environment" hidden />
+            </label>
+            <button type="button" id="test-sample-foil-btn" class="btn outline" data-bi="Run Sample Foil Image" data-en="Run Sample Foil Image" data-hi="सैंपल फ़ॉइल चलाएं">Run Sample Foil Image</button>
+          </div>
+          <div id="foil-progress" class="muted mt-8"></div>
+          <div id="foil-results" class="results-stack"></div>
+        </article>
+      </div>
+
+      <!-- Carton QR & Cut-Strip Cross-Check -->
+      <article class="card mt-16">
+        <div class="card-head">
+          <h2 data-bi="Carton QR (G.S.R. 823(E) / 554(E)) &amp; Cut-Strip Cross-Check" data-en="Carton QR (G.S.R. 823(E) / 554(E)) &amp; Cut-Strip Cross-Check" data-hi="कार्टन QR (9 अनिवार्य फ़ील्ड) एवं कट-स्ट्रिप मिलान">Carton QR (G.S.R. 823(E) / 554(E)) &amp; Cut-Strip Cross-Check</h2>
+          <span class="badge-chip teal">9-Field Audit · jsQR</span>
+        </div>
+
+        <div class="grid-two">
+          <div>
+            <div class="upload-actions">
+              <label class="btn secondary file-btn">
+                <span data-bi="Decode QR Photo (Local)" data-en="Decode QR Photo (Local)" data-hi="QR फोटो स्कैन करें">Decode QR Photo (Local)</span>
+                <input id="qr-file-input" type="file" accept="image/*" hidden />
+              </label>
+              <button type="button" id="load-qr-match-btn" class="btn outline">Load Match Sample (DEMO-P401)</button>
+              <button type="button" id="load-qr-mismatch-btn" class="btn outline warn-outline">Load Mismatch Sample (RED)</button>
+            </div>
+
+            <label class="field-label mt-8" for="carton-qr-text" data-bi="Raw Carton QR / GS1 Payload:" data-en="Raw Carton QR / GS1 Payload:" data-hi="कार्टन QR / GS1 डेटा:">Raw Carton QR / GS1 Payload:</label>
+            <textarea id="carton-qr-text" rows="4" placeholder="(01)08901234567892(10)DEMO-P401(17)270200(11)250301(21)DKV-99881234|GENERIC:...|BRAND:...|MANUFACTURER:...|LICENSE_NO:..."></textarea>
+
+            <div class="grid-two compact-gap mt-8">
+              <div>
+                <label class="field-label" for="strip-batch-input" data-bi="Cut-Strip Batch No." data-en="Cut-Strip Batch No." data-hi="कट-स्ट्रिप बैच नंबर">Cut-Strip Batch No.</label>
+                <input id="strip-batch-input" type="text" placeholder="e.g. DEMO-P401" />
+              </div>
+              <div>
+                <label class="field-label" for="strip-exp-input" data-bi="Cut-Strip Expiry (YYYY-MM / MM/YYYY)" data-en="Cut-Strip Expiry (YYYY-MM / MM/YYYY)" data-hi="कट-स्ट्रिप समाप्ति तिथि">Cut-Strip Expiry (YYYY-MM / MM/YYYY)</label>
+                <input id="strip-exp-input" type="text" placeholder="e.g. 2027-02" />
+              </div>
+            </div>
+
+            <div class="btn-row mt-12">
+              <button type="button" id="parse-qr-btn" class="btn secondary" data-bi="Validate 9 QR Fields" data-en="Validate 9 QR Fields" data-hi="9 QR फ़ील्ड जांचें">Validate 9 QR Fields</button>
+              <button type="button" id="audit-carton-btn" class="btn primary" data-bi="Cross-Check Carton vs Strip" data-en="Cross-Check Carton vs Strip" data-hi="कार्टन बनाम स्ट्रिप मिलान">Cross-Check Carton vs Strip</button>
+            </div>
+          </div>
+
+          <div id="carton-results" class="results-stack">
+            <div class="empty-note" data-bi="Load a sample QR payload or decode a carton QR image to inspect all 9 G.S.R. 823(E)/554(E) fields and detect repacking mismatches." data-en="Load a sample QR payload or decode a carton QR image to inspect all 9 G.S.R. 823(E)/554(E) fields and detect repacking mismatches." data-hi="सभी 9 G.S.R. 823(E)/554(E) फ़ील्ड और रीपैकिंग अंतर जांचने के लिए QR डेटा डालें।">
+              Load a sample QR payload or decode a carton QR image to inspect all 9 G.S.R. 823(E)/554(E) fields and detect repacking mismatches.
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: MEDICINE BOX -->
+    <section id="tab-medicine-box" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-bi="Household Medicine Box | स्थानीय दवा पेटी (Zero-PII)" data-en="Household Medicine Box (Local-First, Zero-PII)" data-hi="घर की दवा पेटी (स्थानीय व गोपनीयता-सुरक्षित)">Household Medicine Box | स्थानीय दवा पेटी (Zero-PII)</h2>
+            <p class="muted" data-bi="Stored strictly in browser localStorage. Only anonymous watch UUID + normalized batches sync for retroactive alerts." data-en="Stored strictly in browser localStorage. Only anonymous watch UUID + normalized batches sync for retroactive alerts." data-hi="यह सूची केवल आपके ब्राउज़र में सुरक्षित रहती है; सर्वर पर कोई नाम या फोन नंबर नहीं भेजा जाता।">
+              Stored strictly in browser <code>localStorage</code>. Only anonymous watch UUID + normalized batches sync for retroactive alerts.
+            </p>
+          </div>
+          <div class="watch-id-box">
+            <span class="muted">Watch UUID:</span> <code id="watch-id-display">...</code>
+          </div>
+        </div>
+
+        <form id="add-box-form" class="inline-form">
+          <input id="box-batch-input" type="text" placeholder="Batch No. (e.g. BT-26K409)" required />
+          <input id="box-label-input" type="text" placeholder="Optional strip note (e.g. Fever Strip - Kitchen)" />
+          <button type="submit" class="btn primary" data-bi="Add to Box" data-en="Add to Box" data-hi="पेटी में जोड़ें">Add to Box</button>
+        </form>
+
+        <div class="chip-row">
+          <span class="chip-label" data-bi="Quick-Add Retroactive Demo Strips:" data-en="Quick-Add Retroactive Demo Strips:" data-hi="डेमो स्ट्रिप जोड़ें:">Quick-Add Retroactive Demo Strips:</span>
+          <button type="button" class="demo-chip" id="quick-add-bt26">Add BT-26K409 (Azithromycin)</button>
+          <button type="button" class="demo-chip" id="quick-add-demoa14">Add DEMO-A14 (Amoxicillin Syrup)</button>
+        </div>
+
+        <div class="btn-row mt-12">
+          <button type="button" id="check-box-btn" class="btn primary" data-bi="Check Now" data-en="Check Now" data-hi="अभी जांचें">Check Now</button>
+          <button type="button" id="enable-push-btn" class="btn secondary" data-bi="Enable Anonymous Push Alerts" data-en="Enable Anonymous Push Alerts" data-hi="गुमनाम पुश अलर्ट चालू करें">Enable Anonymous Push Alerts</button>
+          <button type="button" id="sim-late-btn" class="btn warn-btn" data-bi="Simulate Late State Alert (Month+1)" data-en="Simulate Late State Alert (Month+1)" data-hi="देरी से आया राज्य अलर्ट सिमुलेट करें">Simulate Late State Alert (Month+1)</button>
+          <button type="button" id="sim-reset-btn" class="btn outline" data-bi="Reset Simulation" data-en="Reset Simulation" data-hi="सिमुलेशन रीसेट करें">Reset Simulation</button>
+        </div>
+
+        <div id="push-status-banner" class="info-banner mt-12">
+          VAPID Web Push works on <code>localhost</code> and HTTPS (mobile production browsers require HTTPS). Even without push permission, retroactive status checks &amp; simulation event logs work immediately.
+        </div>
+
+        <div id="box-simulation-banner" class="results-stack mt-12"></div>
+        <div id="medicine-box-list" class="results-stack mt-12"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INVOICE AUDIT -->
+    <section id="tab-invoice-audit" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2 data-bi="Chemist Mode: Rule 65 Bulk Invoice Audit | बिल ऑडिट" data-en="Chemist Mode: Rule 65 Bulk Invoice Audit" data-hi="केमिस्ट मोड: नियम 65 थोक बिल ऑडिट">Chemist Mode: Rule 65 Bulk Invoice Audit | बिल ऑडिट</h2>
+          <span class="badge-chip teal">Drugs Rules, 1945 — Rule 65</span>
+        </div>
+
+        <div class="subtab-bar">
+          <button type="button" class="subtab-btn active" data-subtab="csv">CSV Upload (PapaParse)</button>
+          <button type="button" class="subtab-btn" data-subtab="text">Paste Text / Rows</button>
+          <button type="button" class="subtab-btn" data-subtab="image">Invoice Photo OCR (Local)</button>
+        </div>
+
+        <div class="grid-three mt-12">
+          <div>
+            <label class="field-label" for="slip-shop">Pharmacy / Chemist Name</label>
+            <input id="slip-shop" type="text" value="JanAushadhi &amp; Retail Chemist" />
+          </div>
+          <div>
+            <label class="field-label" for="slip-supplier">Supplier / Distributor</label>
+            <input id="slip-supplier" type="text" value="Bharat Pharma Distributors" />
+          </div>
+          <div>
+            <label class="field-label" for="slip-invno">Invoice No.</label>
+            <input id="slip-invno" type="text" value="INV-2026-4418" />
+          </div>
+        </div>
+
+        <div id="subtab-csv" class="subtab-panel active mt-12">
+          <div class="upload-actions">
+            <label class="btn primary file-btn">
+              <span>Upload Purchase CSV (max 2,000 rows)</span>
+              <input id="invoice-csv-input" type="file" accept=".csv,text/csv" hidden />
+            </label>
+            <button type="button" id="load-sample-csv-btn" class="btn secondary">Load &amp; Audit Sample CSV</button>
+            <a href="/demo_assets/sample_invoice.csv" download="sample_invoice.csv" class="btn outline">Download Sample CSV</a>
+          </div>
+        </div>
+
+        <div id="subtab-text" class="subtab-panel mt-12">
+          <label class="field-label" for="invoice-text-input">Paste CSV, TSV, pipe-delimited, or line-by-line invoice rows:</label>
+          <textarea id="invoice-text-input" rows="5" placeholder="batch,product,manufacturer,exp,qty,mrp&#10;56002222,Aspirin-325,Regional Formulations,2026-12,24,18.50&#10;DEMO-P401,PanDom-SR 40,Kavach Demo Labs,2027-02,15,148.00"></textarea>
+          <div class="btn-row mt-8">
+            <button type="button" id="audit-text-btn" class="btn primary">Audit Pasted Rows</button>
+          </div>
+        </div>
+
+        <div id="subtab-image" class="subtab-panel mt-12">
+          <div class="upload-actions">
+            <label class="btn primary file-btn">
+              <span>Upload Invoice Photo (Browser OCR)</span>
+              <input id="invoice-img-input" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+          <div id="invoice-ocr-status" class="muted mt-8"></div>
+        </div>
+
+        <div id="invoice-results" class="mt-16"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ALERT EXPLORER -->
+    <section id="tab-alerts" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2 data-bi="CDSCO &amp; State Lab Alert Explorer | अलर्ट खोजें" data-en="CDSCO &amp; State Lab Alert Explorer" data-hi="CDSCO एवं राज्य लैब अलर्ट खोजें">CDSCO &amp; State Lab Alert Explorer | अलर्ट खोजें</h2>
+          <label class="toggle-wrap">
+            <input id="explorer-demo-toggle" type="checkbox" checked />
+            <span>Show Demo Data (is_demo=true)</span>
+          </label>
+        </div>
+
+        <div class="filter-bar">
+          <input id="explorer-q" type="search" placeholder="Search: batch, molecule, brand, lab, failed test..." />
+          <select id="explorer-category">
+            <option value="">All Categories</option>
+            <option value="NSQ">NSQ (Sec. 16)</option>
+            <option value="MISBRANDED">MISBRANDED (Sec. 17)</option>
+            <option value="SPURIOUS">SPURIOUS (Sec. 17B)</option>
+          </select>
+          <select id="explorer-lab-type">
+            <option value="">All Labs</option>
+            <option value="CENTRAL">CENTRAL</option>
+            <option value="STATE">STATE</option>
+          </select>
+          <select id="explorer-state">
+            <option value="">All States / UTs</option>
+          </select>
+          <select id="explorer-month">
+            <option value="">All Months</option>
+          </select>
+        </div>
+
+        <div id="explorer-meta" class="muted mt-8"></div>
+        <div id="explorer-list" class="results-stack mt-12"></div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-head">
+          <h2 data-bi="Bilingual Failure-Test &amp; Statutory Glossary | विफलता शब्दावली" data-en="Bilingual Failure-Test &amp; Statutory Glossary" data-hi="द्विभाषी विफलता परीक्षण एवं अधिनियम शब्दावली">Bilingual Failure-Test &amp; Statutory Glossary | विफलता शब्दावली</h2>
+          <span class="badge-chip">8 Core Parameters · EN + HI</span>
+        </div>
+        <div id="glossary-grid" class="glossary-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: RADAR -->
+    <section id="tab-radar" class="tab-panel">
+      <div class="grid-two">
+        <article class="card">
+          <div class="card-head">
+            <h2 data-bi="State Reporting Delay Radar | राज्य रिपोर्टिंग देरी रडार" data-en="State Reporting Delay Radar" data-hi="राज्य रिपोर्टिंग देरी रडार">State Reporting Delay Radar | राज्य रिपोर्टिंग देरी रडार</h2>
+            <span class="badge-chip amber">Illustrative Demo Metric</span>
+          </div>
+          <p class="muted" id="radar-delay-note">Benchmarked lag model comparing Central vs State Drug Lab reporting intervals.</p>
+          <div id="radar-delay-bars" class="bar-chart"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 data-bi="Lab &amp; Category Split | लैब व श्रेणी विभाजन" data-en="Lab &amp; Category Split" data-hi="लैब व श्रेणी विभाजन">Lab &amp; Category Split | लैब व श्रेणी विभाजन</h2>
+          </div>
+          <div id="radar-svg-charts" class="svg-charts-wrap"></div>
+        </article>
+      </div>
+
+      <div class="grid-two mt-16">
+        <article class="card">
+          <div class="card-head">
+            <h2 data-bi="Snapshot &amp; Diff History | स्नैपशॉट इतिहास" data-en="Snapshot &amp; Diff History" data-hi="स्नैपशॉट एवं बदलाव इतिहास">Snapshot &amp; Diff History | स्नैपशॉट इतिहास</h2>
+          </div>
+          <div id="radar-snapshots"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 data-bi="Anonymous Push &amp; Sweep Log | पुश इवेंट लॉग" data-en="Anonymous Push &amp; Sweep Log" data-hi="गुमनाम पुश इवेंट लॉग">Anonymous Push &amp; Sweep Log | पुश इवेंट लॉग</h2>
+          </div>
+          <div id="radar-push-events"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

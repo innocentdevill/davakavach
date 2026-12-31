@@ -1,5 +1,6 @@
 [
   {
+    "id": 1,
     "batch_no_raw": "BT-26K409",
     "molecule": "Azithromycin 500 mg Tablets IP",
     "brand_name": "ZithroKure-500 (Simulated Month+1)",
@@ -13,9 +14,10 @@
     "reported_month": "2026-11",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Simulated Month+1 delayed State Lab alert demonstrating retroactive watch flip.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 2,
     "batch_no_raw": "DEMO-A14",
     "molecule": "Amoxicillin Oral Suspension IP 125 mg/5 mL",
     "brand_name": "AmoxiKid-125 (Simulated Month+1)",
@@ -29,9 +31,10 @@
     "reported_month": "2026-11",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Simulated Month+1 delayed Bihar State Lab spurious alert demonstrating retroactive push.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 3,
     "batch_no_raw": "UP-9941Z",
     "molecule": "Cetirizine 10 mg Tablets IP",
     "brand_name": "CetiGuard-10 (Simulated Month+1)",
@@ -45,6 +48,6 @@
     "reported_month": "2026-11",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Simulated Month+1 delayed misbranding notice.",
-    "is_demo": 1
+    "is_demo": true
   }
 ]

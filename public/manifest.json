@@ -1,0 +1,25 @@
+{
+  "name": "DawaKavach — दवा कवच",
+  "short_name": "DawaKavach",
+  "description": "100% JavaScript, zero-GPU, privacy-preserving Indian medicine batch-recall shield for households and retail chemists.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0F5B56",
+  "background_color": "#F6F3EC",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "dawakavach-vercel",
+  "version": "1.0.0",
+  "description": "DawaKavach (दवा कवच) — 100% JavaScript, zero-GPU, privacy-preserving Indian medicine batch-recall shield for Vercel.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "generate:demo": "node scripts/generate_demo_assets.mjs",
+    "sync:cdsco": "node scripts/sync_cdsco.mjs",
+    "test": "node --test tests/smoke.test.mjs"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "cheerio": "^1.0.0",
+    "pdf-lib": "^1.17.1",
+    "web-push": "^3.6.7"
+  }
+}

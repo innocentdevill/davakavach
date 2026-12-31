@@ -1,5 +1,6 @@
 [
   {
+    "id": 1,
     "batch_no_raw": "56002222",
     "molecule": "Aspirin Tablets IP 325 mg",
     "brand_name": "Aspirin-325 (Seed Reference)",
@@ -13,9 +14,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Seed reference record modeled after CDSCO monthly NSQ format (offline snapshot v1).",
-    "is_demo": 0
+    "is_demo": false
   },
   {
+    "id": 2,
     "batch_no_raw": "DEMO-P401",
     "molecule": "Pantoprazole 40 mg + Domperidone 30 mg SR",
     "brand_name": "PanDom-SR 40 (Demo Strip)",
@@ -29,9 +31,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic demo batch for testing exact and O/0 glare fuzzy matching (DEM0-P4O1).",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 3,
     "batch_no_raw": "CDL-8841B",
     "molecule": "Amoxicillin 500 mg + Clavulanate 125 mg",
     "brand_name": "MoxiClav-625",
@@ -45,9 +48,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic training record illustrating moisture-sensitive beta-lactam assay drop.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 4,
     "batch_no_raw": "MH-2509X",
     "molecule": "Ceftriaxone Injection IP 1 g",
     "brand_name": "CefoTrust-1G IV",
@@ -61,9 +65,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic State Lab injectable safety sample.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 5,
     "batch_no_raw": "GJ-4407K",
     "molecule": "Normal Saline (Sodium Chloride 0.9% w/v)",
     "brand_name": "AquaSal-NS 500mL",
@@ -77,9 +82,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic IV fluid clarity & pH failure sample.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 6,
     "batch_no_raw": "TN-9103M",
     "molecule": "Paracetamol 500 mg Tablets IP",
     "brand_name": "FeverNil-500",
@@ -93,9 +99,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic State Lab sample demonstrating tablet weight variation.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 7,
     "batch_no_raw": "SP-7712Q",
     "molecule": "Telmisartan 40 mg Tablets IP",
     "brand_name": "TelmiGuard-40 (Counterfeit)",
@@ -109,9 +116,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic Section 17B spurious drug sample with zero active ingredient.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 8,
     "batch_no_raw": "MB-3304C",
     "molecule": "Azithromycin Oral Suspension IP 200 mg/5 mL",
     "brand_name": "AziKid-200 Syrup",
@@ -125,9 +133,10 @@
     "reported_month": "2026-09",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic Section 17 misbranded labeling violation.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 9,
     "batch_no_raw": "RDTL-512A",
     "molecule": "Metformin Hydrochloride 500 mg SR",
     "brand_name": "GlucoNorm-500 SR",
@@ -141,9 +150,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic SR release profile failure.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 10,
     "batch_no_raw": "UK-6021R",
     "molecule": "Ciprofloxacin Eye/Ear Drops 0.3% w/v",
     "brand_name": "CiproClear Drops",
@@ -157,9 +167,10 @@
     "reported_month": "2026-09",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic ophthalmic sterility failure.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 11,
     "batch_no_raw": "KA-1940D",
     "molecule": "Atorvastatin 10 mg Tablets IP",
     "brand_name": "LipidSafe-10",
@@ -173,9 +184,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic content uniformity & assay alert.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 12,
     "batch_no_raw": "WB-7088E",
     "molecule": "Dextromethorphan + Chlorpheniramine Cough Syrup",
     "brand_name": "KoffEase Syrup 100 mL",
@@ -189,9 +201,10 @@
     "reported_month": "2026-09",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic misbranded cough formulation.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 13,
     "batch_no_raw": "DL-3019P",
     "molecule": "Albumin Human 20% Injection",
     "brand_name": "AlbuPure-20 (Suspected Counterfeit)",
@@ -205,9 +218,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic Section 17B counterfeit biologic alert.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 14,
     "batch_no_raw": "MH-8122T",
     "molecule": "Ranitidine / Famotidine 40 mg Tablets",
     "brand_name": "AcidCalm-40",
@@ -221,9 +235,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic CDTL Mumbai tablet stability alert.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 15,
     "batch_no_raw": "GJ-9920S",
     "molecule": "Meropenem Injection IP 1 g",
     "brand_name": "MeroShield-1000",
@@ -237,9 +252,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic critical injectable endotoxin alert.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 16,
     "batch_no_raw": "UP-1184V",
     "molecule": "ORS Powder IP (WHO Formula 20.5 g)",
     "brand_name": "RehydraPlus Sachet",
@@ -253,9 +269,10 @@
     "reported_month": "2026-09",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic ORS sachet uniformity failure.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 17,
     "batch_no_raw": "HP-4502N",
     "molecule": "Azithromycin 500 mg Tablets IP",
     "brand_name": "AzithroWell-500",
@@ -269,9 +286,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic RDTL Chandigarh antibiotic dissolution alert.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 18,
     "batch_no_raw": "TN-6671L",
     "molecule": "Omeprazole 20 mg Capsules IP",
     "brand_name": "OmeFast-20",
@@ -285,9 +303,10 @@
     "reported_month": "2026-09",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic Section 17 misbranded packaging alert.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 19,
     "batch_no_raw": "BR-2045M",
     "molecule": "Amikacin Sulphate Injection IP 500 mg",
     "brand_name": "AmikaCare-500",
@@ -301,9 +320,10 @@
     "reported_month": "2026-09",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic Bihar State Lab spurious injection alert.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 20,
     "batch_no_raw": "KA-5590B",
     "molecule": "Ibuprofen 400 mg + Paracetamol 325 mg",
     "brand_name": "PainReliev-Plus",
@@ -317,9 +337,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic State Lab analgesic tablet defect.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 21,
     "batch_no_raw": "UK-7831G",
     "molecule": "Cefixime 200 mg Dispersible Tablets",
     "brand_name": "CefixDT-200",
@@ -333,9 +354,10 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic dispersible antibiotic assay alert.",
-    "is_demo": 1
+    "is_demo": true
   },
   {
+    "id": 22,
     "batch_no_raw": "DL-8802F",
     "molecule": "Diclofenac Sodium Injection IP 75 mg/3 mL",
     "brand_name": "DicloShot-75",
@@ -349,6 +371,6 @@
     "reported_month": "2026-10",
     "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
     "remarks": "Synthetic injectable pH & particulate alert.",
-    "is_demo": 1
+    "is_demo": true
   }
 ]

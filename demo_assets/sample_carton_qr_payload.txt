@@ -1,7 +1,0 @@
-# DawaKavach Sample Top-Level Carton QR Payloads (G.S.R. 823(E) & G.S.R. 554(E))
-
-## 1. COMPLETE_9_FIELD_MATCHING_PAYLOAD (Use with Strip Batch: DEMO-P401, Expiry: 2027-02)
-(01)08901234567892(10)DEMO-P401(17)270200(11)250301(21)DKV-99881234|GENERIC:Pantoprazole 40 mg + Domperidone 30 mg SR|BRAND:PanDom-SR 40|MANUFACTURER:Kavach Demo Labs Pvt. Ltd., Haridwar, Uttarakhand|LICENSE_NO:UK/SC/P-2021/441
-
-## 2. MISMATCH_REPACKING_TEST_PAYLOAD (Use with Strip Batch: 56002222, Expiry: 2026-12 -> Triggers RED Alert)
-(01)08909876543210(10)ALT-9910X(17)280500(11)250601(21)DKV-55110022|GENERIC:Aspirin Tablets IP 325 mg|BRAND:Aspirin-325|MANUFACTURER:Regional Formulations Pvt. Ltd., Baddi, HP|LICENSE_NO:HP/MNB/18/219
