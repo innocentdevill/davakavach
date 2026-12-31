@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.env
+runtime/vapid_keys.json
+runtime/*.db
+runtime/*.db-wal
+runtime/*.db-shm
+.pytest_cache/
+.venv/
+venv/

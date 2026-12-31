@@ -1,0 +1,50 @@
+[
+  {
+    "batch_no_raw": "BT-26K409",
+    "molecule": "Azithromycin 500 mg Tablets IP",
+    "brand_name": "ZithroKure-500 (Simulated Month+1)",
+    "manufacturer": "Sharda Biopharma Pvt. Ltd., Lucknow",
+    "mfg_exp": "MFG 07/2025 | EXP 06/2027",
+    "category": "NSQ",
+    "lab_source": "State Drug Testing Lab, Lucknow (Delayed State Upload)",
+    "lab_type": "STATE",
+    "state_ut": "Uttar Pradesh",
+    "failed_tests": "Dissolution (failed 45-min release) and Assay (79.2%)",
+    "reported_month": "2026-11",
+    "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
+    "remarks": "Simulated Month+1 delayed State Lab alert demonstrating retroactive watch flip.",
+    "is_demo": 1
+  },
+  {
+    "batch_no_raw": "DEMO-A14",
+    "molecule": "Amoxicillin Oral Suspension IP 125 mg/5 mL",
+    "brand_name": "AmoxiKid-125 (Simulated Month+1)",
+    "manufacturer": "Patliputra Formulations, Patna",
+    "mfg_exp": "MFG 06/2025 | EXP 05/2027",
+    "category": "SPURIOUS",
+    "lab_source": "State Drug Testing Lab, Patna (Delayed State Upload)",
+    "lab_type": "STATE",
+    "state_ut": "Bihar",
+    "failed_tests": "Assay (sub-potent 12%), Sterility, and pH",
+    "reported_month": "2026-11",
+    "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
+    "remarks": "Simulated Month+1 delayed Bihar State Lab spurious alert demonstrating retroactive push.",
+    "is_demo": 1
+  },
+  {
+    "batch_no_raw": "UP-9941Z",
+    "molecule": "Cetirizine 10 mg Tablets IP",
+    "brand_name": "CetiGuard-10 (Simulated Month+1)",
+    "manufacturer": "Gomti Generics, Kanpur",
+    "mfg_exp": "MFG 08/2025 | EXP 07/2027",
+    "category": "MISBRANDED",
+    "lab_source": "State Drug Testing Lab, Lucknow (Delayed State Upload)",
+    "lab_type": "STATE",
+    "state_ut": "Uttar Pradesh",
+    "failed_tests": "Appearance (contradictory dosage print) and Uniformity",
+    "reported_month": "2026-11",
+    "source_url": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
+    "remarks": "Simulated Month+1 delayed misbranding notice.",
+    "is_demo": 1
+  }
+]

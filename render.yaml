@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: dawakavach
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: DAWAKAVACH_RUNTIME_DIR
+        value: "./runtime"
+      - key: DAWAKAVACH_VAPID_SUBJECT
+        value: "mailto:alerts@dawakavach.local"
+      - key: DAWAKAVACH_CORS_ORIGINS
+        value: "*"
+      - key: DAWAKAVACH_VAPID_PUBLIC_KEY
+        sync: false
+      - key: DAWAKAVACH_VAPID_PRIVATE_KEY
+        sync: false
